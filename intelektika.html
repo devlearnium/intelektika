@@ -128,9 +128,9 @@
   }
   .hero-bg { position: absolute; inset: 0; pointer-events: none; }
   .hero-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4; }
-  .hero-orb-1 { width: 600px; height: 600px; background: var(--accent); top: -200px; right: -100px; }
-  .hero-orb-2 { width: 400px; height: 400px; background: #3B2A8A; bottom: -100px; left: -100px; }
-  .hero-orb-3 { width: 300px; height: 300px; background: var(--gold); top: 50%; left: 40%; opacity: 0.15; }
+  .hero-orb-1 { width: 600px; height: 600px; background: var(--accent); top: -200px; right: -100px; animation: drift 16s ease-in-out infinite; }
+  .hero-orb-2 { width: 400px; height: 400px; background: #3B2A8A; bottom: -100px; left: -100px; animation: drift 18s ease-in-out infinite reverse; }
+  .hero-orb-3 { width: 300px; height: 300px; background: var(--gold); top: 50%; left: 40%; opacity: 0.15; animation: pulse 8s ease-in-out infinite; }
   .hero-grid {
     position: absolute; inset: 0;
     background-image:
@@ -138,6 +138,27 @@
       linear-gradient(90deg, rgba(124,110,250,0.04) 1px, transparent 1px);
     background-size: 60px 60px;
     mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+    animation: gridFlow 26s linear infinite;
+  }
+  .hero-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08), transparent 30%), radial-gradient(circle at 80% 35%, rgba(168,155,255,0.16), transparent 35%);
+    mix-blend-mode: screen; animation: shimmer 10s ease-in-out infinite;
+  }
+  .hero-photo-stack {
+    position: absolute; right: 32px; top: 50%; transform: translateY(-50%);
+    width: min(38vw, 380px); display: grid; gap: 18px; z-index: 2;
+  }
+  .hero-photo {
+    height: 210px; border-radius: 18px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+    position: relative; backdrop-filter: blur(10px); animation: floatCard 8s ease-in-out infinite;
+  }
+  .hero-photo:nth-child(2) { margin-left: 42px; animation-delay: -2s; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.95) contrast(1.08); }
+  .hero-photo::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 30%, rgba(10,10,15,0.55));
   }
   .hero-content { position: relative; z-index: 2; max-width: 800px; }
   .hero-eyebrow { margin-bottom: 28px; animation: fadeUp 0.8s 0.1s both; }
@@ -245,6 +266,11 @@
     font-size: 22px; background: rgba(124,110,250,0.1);
     border: 1px solid rgba(124,110,250,0.15);
   }
+  .icon {
+    width: 22px; height: 22px;
+    stroke: currentColor; fill: none;
+    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  }
   .dir-title { font-family: var(--font-head); font-size: 19px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
   .dir-text { font-size: 14px; color: var(--muted); line-height: 1.75; flex: 1; }
   .dir-link {
@@ -297,13 +323,24 @@
     width: 80px; height: 80px; border-radius: 50%;
     background: radial-gradient(circle, var(--accent), #3B2A8A);
     box-shadow: 0 0 40px var(--accent-glow);
-    display: flex; align-items: center; justify-content: center; font-size: 32px;
+    display: flex; align-items: center; justify-content: center;
   }
   .brain-dot {
     position: absolute; width: 8px; height: 8px; border-radius: 50%;
     background: var(--accent); box-shadow: 0 0 8px var(--accent);
   }
   @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+  @keyframes drift {
+    0%, 100% { transform: translate3d(0,0,0) scale(1); }
+    50% { transform: translate3d(18px,-16px,0) scale(1.05); }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(0.95); opacity: 0.1; }
+    50% { transform: scale(1.05); opacity: 0.24; }
+  }
+  @keyframes gridFlow { from { transform: translateY(0); } to { transform: translateY(60px); } }
+  @keyframes shimmer { 0%,100% { opacity: 0.4; } 50% { opacity: 0.8; } }
+  @keyframes floatCard { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 
   /* FRANCHISE */
   .franchise-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
@@ -317,7 +354,7 @@
   .fc-icon {
     flex-shrink: 0; width: 44px; height: 44px; border-radius: 10px;
     background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.2);
-    display: flex; align-items: center; justify-content: center; font-size: 20px;
+    display: flex; align-items: center; justify-content: center;
   }
   .fc-title { font-family: var(--font-head); font-size: 16px; font-weight: 700; margin-bottom: 6px; }
   .fc-text { font-size: 14px; color: var(--muted); line-height: 1.7; }
@@ -350,7 +387,11 @@
     transform: scaleX(0); transform-origin: left; transition: transform var(--transition);
   }
   .prof-card:hover::before { transform: scaleX(1); }
-  .prof-emoji { font-size: 28px; margin-bottom: 16px; display: block; }
+  .prof-emoji {
+    width: 38px; height: 38px; border-radius: 10px; margin-bottom: 16px;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--accent-2); background: rgba(124,110,250,0.08); border: 1px solid rgba(124,110,250,0.18);
+  }
   .prof-title { font-family: var(--font-head); font-size: 16px; font-weight: 700; margin-bottom: 10px; line-height: 1.3; }
   .prof-text { font-size: 13px; color: var(--muted); line-height: 1.65; }
 
@@ -379,7 +420,7 @@
     text-align: center; min-width: 110px; transition: var(--transition);
   }
   .eco-node:hover { border-color: rgba(124,110,250,0.3); background: var(--surface-2); transform: translate(-50%, -50%) scale(1.05); }
-  .eco-node-icon { font-size: 20px; margin-bottom: 4px; }
+  .eco-node-icon { width: 20px; height: 20px; margin: 0 auto 4px; }
   .eco-node-label { font-family: var(--font-head); font-size: 12px; font-weight: 600; }
 
   /* PSYCHOLOGY */
@@ -391,7 +432,11 @@
   }
   .psy-card:hover { border-color: rgba(124,110,250,0.2); }
   .psy-card.large { grid-column: span 2; display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: center; }
-  .psy-icon { font-size: 36px; margin-bottom: 20px; }
+  .psy-icon {
+    width: 56px; height: 56px; border-radius: 14px; margin-bottom: 20px;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: var(--accent-2); background: rgba(124,110,250,0.08); border: 1px solid rgba(124,110,250,0.2);
+  }
   .psy-title { font-family: var(--font-head); font-size: 21px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.01em; }
   .psy-text { font-size: 14px; color: var(--muted); line-height: 1.75; }
   .psy-quote-text { font-family: var(--font-head); font-size: 20px; font-weight: 600; line-height: 1.5; color: var(--white); font-style: italic; }
@@ -411,7 +456,11 @@
     text-decoration: none; color: var(--white); transition: var(--transition);
   }
   .ci-contact-item:hover { border-color: rgba(124,110,250,0.2); background: var(--surface-2); transform: translateX(4px); }
-  .ci-contact-icon { font-size: 20px; flex-shrink: 0; }
+  .ci-contact-icon {
+    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(124,110,250,0.08); color: var(--accent-2); border: 1px solid rgba(124,110,250,0.2);
+  }
   .ci-contact-label { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
   .ci-contact-val { font-family: var(--font-head); font-size: 16px; font-weight: 600; }
 
@@ -479,6 +528,7 @@
   /* RESPONSIVE */
   @media (max-width: 1024px) {
     .hero-stats { display: none; }
+    .hero-photo-stack { display: none; }
     .dir-grid { grid-template-columns: 1fr 1fr; }
     .dir-card.featured { grid-column: span 2; }
     .prof-grid { grid-template-columns: repeat(2, 1fr); }
@@ -502,7 +552,7 @@
     .franchise-nums { grid-template-columns: 1fr; }
     .eco-diagram { width: 320px; height: 320px; }
     .eco-node { min-width: 80px; padding: 10px 12px; }
-    .eco-node-icon { font-size: 16px; }
+    .eco-node-icon { width: 16px; height: 16px; }
     .eco-node-label { font-size: 10px; }
     .eco-hub { width: 100px; height: 100px; }
     .eco-hub-label { font-size: 11px; }
@@ -535,7 +585,7 @@
       </ul>
       <div class="nav-cta">
         <a href="#contact" class="btn btn-ghost">Написать</a>
-        <a href="#contact" class="btn btn-primary">Начать →</a>
+        <a href="#contact" class="btn btn-primary">Начать</a>
       </div>
       <div class="burger" id="burger" aria-label="Меню">
         <span></span><span></span><span></span>
@@ -550,7 +600,7 @@
   <a href="#franchise" onclick="closeMenu()">Франшиза</a>
   <a href="#professions" onclick="closeMenu()">Профессии</a>
   <a href="#ecosystem" onclick="closeMenu()">Экосистема</a>
-  <a href="#contact" onclick="closeMenu()" style="color:var(--accent)">Связаться →</a>
+  <a href="#contact" onclick="closeMenu()" style="color:var(--accent)">Связаться</a>
 </div>
 
 <!-- HERO -->
@@ -560,6 +610,10 @@
     <div class="hero-orb hero-orb-2"></div>
     <div class="hero-orb hero-orb-3"></div>
     <div class="hero-grid"></div>
+  </div>
+  <div class="hero-photo-stack" aria-hidden="true">
+    <div class="hero-photo reveal reveal-delay-2"><img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=900&q=80" alt=""></div>
+    <div class="hero-photo reveal reveal-delay-3"><img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80" alt=""></div>
   </div>
   <div class="container">
     <div class="hero-content">
@@ -575,7 +629,7 @@
         Интелектика — школа, где дети и взрослые разбираются в ИИ по-настоящему. Понимают, как работает, зачем нужен и где применять. Без общих слов — только конкретные навыки, которые уже завтра идут в дело.
       </p>
       <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary btn-lg">Оставить заявку →</a>
+        <a href="#contact" class="btn btn-primary btn-lg">Оставить заявку</a>
         <a href="#directions" class="btn btn-ghost btn-lg">Посмотреть программы</a>
       </div>
     </div>
@@ -586,7 +640,7 @@
       <div class="stat-label">направлений экосистемы</div>
     </div>
     <div class="stat-card reveal reveal-delay-2">
-      <div class="stat-num">ИИ + 🧠</div>
+      <div class="stat-num">ИИ + Cognitive Lab</div>
       <div class="stat-label">технология + психология</div>
     </div>
     <div class="stat-card reveal reveal-delay-3">
@@ -658,7 +712,7 @@
     <div class="dir-grid">
 
       <div class="dir-card featured reveal">
-        <div class="dir-icon">🧒</div>
+        <div class="dir-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z"/><path d="M4 20a8 8 0 0 1 16 0"/></svg></div>
         <div>
           <div class="dir-title">Дети учатся работать с ИИ</div>
           <div class="dir-text">Программа для ребят 7–17 лет. Начинаем с простого: что такое нейросеть, как она «думает», где её можно применить прямо сейчас. К концу курса каждый сделал хотя бы один рабочий проект — бот, ассистент, инструмент для учёбы. Никаких занятий «для галочки» — только то, что можно показать родителям и одноклассникам. Трек у каждого свой: не тянем всех к одному уровню, а двигаемся от того, где человек находится.</div>
@@ -667,28 +721,28 @@
       </div>
 
       <div class="dir-card reveal reveal-delay-1">
-        <div class="dir-icon">🏫</div>
+        <div class="dir-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6-9 6-9-6Z"/><path d="M6 12v6h12v-6"/></svg></div>
         <div class="dir-title">Франшиза школы ИИ</div>
         <div class="dir-text">Открыть школу Интелектики в своём городе — со всем необходимым: методикой, платформой, поддержкой на старте и дальше. Готовая модель с понятной экономикой.</div>
         <a href="#franchise" class="dir-link">Про франшизу <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
 
       <div class="dir-card reveal reveal-delay-2">
-        <div class="dir-icon">🧠</div>
+        <div class="dir-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3"/><path d="M15 5a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3"/><path d="M9 9h6M9 13h6"/></svg></div>
         <div class="dir-title">Образовательная психология в методике</div>
         <div class="dir-text">Работаем с тем, как мозг на самом деле запоминает информацию. Подстраиваем темп, формат, сложность задач под конкретного человека. Знание остаётся надолго — потому что оно правильно уложено.</div>
         <a href="#psychology" class="dir-link">О методике <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
 
       <div class="dir-card reveal">
-        <div class="dir-icon">💼</div>
+        <div class="dir-icon"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg></div>
         <div class="dir-title">Профессии под рынок РФ</div>
         <div class="dir-text">Смотрим на реальные вакансии, разговариваем с HR и руководителями — потом строим программу под конкретный запрос рынка, а не под общемировые тренды.</div>
         <a href="#professions" class="dir-link">Смотреть профессии <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
 
       <div class="dir-card reveal reveal-delay-1">
-        <div class="dir-icon">🚀</div>
+        <div class="dir-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M5 19c1.5-4.5 5-8 9.5-9.5L20 4l-5.5 5.5C13 14 9.5 17.5 5 19Z"/><path d="M9 15l-3 3M14 10a2 2 0 1 0 0-4"/></svg></div>
         <div class="dir-title">Стартап-экосистема</div>
         <div class="dir-text">Площадка для тех, кто хочет не просто научиться — а запустить что-то своё. Менторы, партнёры, инфраструктура. Место, где учёба переходит в конкретные действия.</div>
         <a href="#ecosystem" class="dir-link">Об экосистеме <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -739,7 +793,7 @@
           <div class="brain-ring"></div>
           <div class="brain-ring"></div>
           <div class="brain-ring"></div>
-          <div class="brain-core">🧠</div>
+          <div class="brain-core"><svg class="icon" viewBox="0 0 24 24" style="width:34px;height:34px"><path d="M9 5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3"/><path d="M15 5a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3"/><path d="M9 9h6M9 13h6"/></svg></div>
           <div class="brain-dot" style="top:10%;left:50%;transform:translate(-50%,-50%)"></div>
           <div class="brain-dot" style="top:50%;left:90%;transform:translate(-50%,-50%)"></div>
           <div class="brain-dot" style="top:88%;left:30%;transform:translate(-50%,-50%)"></div>
@@ -779,33 +833,33 @@
             <div class="fn-label">поддержка на всём пути</div>
           </div>
         </div>
-        <a href="#contact" class="btn btn-primary btn-lg">Обсудить открытие →</a>
+        <a href="#contact" class="btn btn-primary btn-lg">Обсудить открытие</a>
       </div>
 
       <div class="franchise-cards reveal reveal-delay-2">
         <div class="franchise-card">
-          <div class="fc-icon">📋</div>
+          <div class="fc-icon"><svg class="icon" viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="4" rx="1"/><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M8 12h8M8 16h6"/></svg></div>
           <div>
             <div class="fc-title">Всё готово к первому уроку</div>
             <div class="fc-text">Учебные программы, поурочные планы, задания, тесты, инструкции для преподавателей. Не нужно ничего разрабатывать с нуля — можно начать в течение месяца после подписания.</div>
           </div>
         </div>
         <div class="franchise-card">
-          <div class="fc-icon">🎯</div>
+          <div class="fc-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.5"/></svg></div>
           <div>
             <div class="fc-title">Платформа подстраивается под каждого</div>
             <div class="fc-text">Система сама адаптирует темп и сложность. Преподаватель видит, кто где «застрял», и получает подсказки — а не тратит время на ручной мониторинг 20 человек.</div>
           </div>
         </div>
         <div class="franchise-card">
-          <div class="fc-icon">📈</div>
+          <div class="fc-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 18h16"/><path d="m6 14 4-4 3 3 5-6"/></svg></div>
           <div>
             <div class="fc-title">Помогаем набрать первый поток</div>
             <div class="fc-text">Рекламные материалы, скрипты продаж, стратегия первых месяцев — всё в комплекте. Заинтересованы в вашем успехе так же, как вы сами.</div>
           </div>
         </div>
         <div class="franchise-card">
-          <div class="fc-icon">🤝</div>
+          <div class="fc-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M7 9 3 12l4 4 4-4-4-3Z"/><path d="M17 9 13 12l4 4 4-4-4-3Z"/><path d="M9 13h6"/></svg></div>
           <div>
             <div class="fc-title">Команда всегда рядом</div>
             <div class="fc-text">Еженедельные звонки, общий чат, обновления методики. Когда появляется новый инструмент — вы узнаёте об этом раньше, чем его начнут обсуждать в интернете.</div>
@@ -827,49 +881,49 @@
     <div class="prof-grid">
 
       <div class="prof-card reveal">
-        <span class="prof-emoji">⚙️</span>
+        <span class="prof-emoji"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1 1 0 0 0 .2 1.1l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1 1 0 0 0-1.1-.2 1 1 0 0 0-.6.9V20a2 2 0 0 1-4 0v-.2a1 1 0 0 0-.6-.9 1 1 0 0 0-1.1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1 1 0 0 0 .2-1.1 1 1 0 0 0-.9-.6H4a2 2 0 0 1 0-4h.2a1 1 0 0 0 .9-.6 1 1 0 0 0-.2-1.1l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1 1 0 0 0 1.1.2 1 1 0 0 0 .6-.9V4a2 2 0 0 1 4 0v.2a1 1 0 0 0 .6.9 1 1 0 0 0 1.1-.2l.1-.1a2 2 0 0 1 2.8 2.8l-.1.1a1 1 0 0 0-.2 1.1 1 1 0 0 0 .9.6H20a2 2 0 0 1 0 4h-.2a1 1 0 0 0-.9.6Z"/></svg></span>
         <div class="prof-title">Промпт-инженер</div>
         <div class="prof-text">Строит точные инструкции для языковых моделей: добивается нужного результата, избегает ошибок и умеет проверить качество ответа.</div>
       </div>
 
       <div class="prof-card reveal reveal-delay-1">
-        <span class="prof-emoji">📊</span>
+        <span class="prof-emoji"><svg class="icon" viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="6" y="11" width="2.8" height="7"/><rect x="10.6" y="8" width="2.8" height="10"/><rect x="15.2" y="5" width="2.8" height="13"/></svg></span>
         <div class="prof-title">ИИ-аналитик данных</div>
         <div class="prof-text">Превращает сырые данные в решения с помощью ML-инструментов. Понимает и статистику, и бизнес-контекст — иначе цифры так и остаются цифрами.</div>
       </div>
 
       <div class="prof-card reveal reveal-delay-2">
-        <span class="prof-emoji">🤖</span>
+        <span class="prof-emoji"><svg class="icon" viewBox="0 0 24 24"><rect x="6" y="8" width="12" height="10" rx="3"/><path d="M12 5v3M9 12h.01M15 12h.01M9 15h6"/></svg></span>
         <div class="prof-title">Менеджер по автоматизации</div>
         <div class="prof-text">Находит в компании процессы, которые можно поручить ИИ, выстраивает воркфлоу и внедряет изменения так, чтобы люди помогали, а не сопротивлялись.</div>
       </div>
 
       <div class="prof-card reveal reveal-delay-3">
-        <span class="prof-emoji">🎓</span>
+        <span class="prof-emoji"><svg class="icon" viewBox="0 0 24 24"><path d="m3 10 9-5 9 5-9 5-9-5Z"/><path d="M7 12v4c0 1.5 2.2 3 5 3s5-1.5 5-3v-4"/></svg></span>
         <div class="prof-title">ИИ-методолог обучения</div>
         <div class="prof-text">Разрабатывает образовательные программы с ИИ-инструментами: персонализированные треки, адаптивное тестирование, анализ прогресса в реальном времени.</div>
       </div>
 
       <div class="prof-card reveal">
-        <span class="prof-emoji">🛡️</span>
+        <span class="prof-emoji"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 5 3.5 8 7 9 3.5-1 7-4 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
         <div class="prof-title">Аудитор ИИ-решений</div>
         <div class="prof-text">Проверяет, работает ли система так, как задумано, соответствует ли законодательству и не создаёт ли рисков. Спрос растёт по мере роста регулирования.</div>
       </div>
 
       <div class="prof-card reveal reveal-delay-1">
-        <span class="prof-emoji">💬</span>
+        <span class="prof-emoji"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16v10H8l-4 4V6Z"/></svg></span>
         <div class="prof-title">Специалист по ИИ-коммуникациям</div>
         <div class="prof-text">Отвечает за качество диалогов ботов и голосовых ассистентов. Следит, чтобы ИИ разговаривал с клиентами так, как это делает лучший менеджер.</div>
       </div>
 
       <div class="prof-card reveal reveal-delay-2">
-        <span class="prof-emoji">🏗️</span>
+        <span class="prof-emoji"><svg class="icon" viewBox="0 0 24 24"><path d="M4 20h16M8 20V8l8-4v16"/><path d="M8 12h8M8 16h8"/></svg></span>
         <div class="prof-title">ИИ-продакт менеджер</div>
         <div class="prof-text">Управляет продуктами на основе ИИ. Соединяет технических специалистов с пользователями, строит гипотезы и ведёт продукт через итерации к результату.</div>
       </div>
 
       <div class="prof-card reveal reveal-delay-3">
-        <span class="prof-emoji">🔬</span>
+        <span class="prof-emoji"><svg class="icon" viewBox="0 0 24 24"><path d="M9 3h6M12 3v6"/><path d="m10 9 4 4a4 4 0 1 1-5.7 5.7L6 16"/><path d="M4 20h16"/></svg></span>
         <div class="prof-title">Исследователь применения ИИ</div>
         <div class="prof-text">Тестирует новые модели и инструменты, оценивает применимость в конкретной отрасли и пишет рекомендации на человеческом языке — не для учёных.</div>
       </div>
@@ -889,7 +943,7 @@
 
       <div class="psy-card large reveal">
         <div>
-          <div class="psy-icon">🔬</div>
+          <div class="psy-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M9 3h6M12 3v6"/><path d="m10 9 4 4a4 4 0 1 1-5.7 5.7L6 16"/><path d="M4 20h16"/></svg></div>
           <div class="psy-title">Нейродидактика в основе каждого урока</div>
         </div>
         <div>
@@ -900,25 +954,25 @@
       </div>
 
       <div class="psy-card reveal">
-        <div class="psy-icon">🌊</div>
+        <div class="psy-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 12c1.5 0 1.5-2 3-2s1.5 2 3 2 1.5-2 3-2 1.5 2 3 2 1.5-2 3-2 1.5 2 3 2"/><path d="M3 17c1.5 0 1.5-2 3-2s1.5 2 3 2 1.5-2 3-2 1.5 2 3 2 1.5-2 3-2 1.5 2 3 2"/></svg></div>
         <div class="psy-title">Задачи калиброваны под человека</div>
         <div class="psy-text">Слишком лёгкое — скучно. Слишком сложное — тревожно. Балансируем между этим: задача должна требовать усилий, но давать ощущение, что справишься. В таком состоянии обучение идёт само собой.</div>
       </div>
 
       <div class="psy-card reveal reveal-delay-1">
-        <div class="psy-icon">🗺️</div>
+        <div class="psy-icon"><svg class="icon" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2V6Z"/><path d="M9 4v14M15 6v14"/></svg></div>
         <div class="psy-title">Ученик видит свою карту знаний</div>
         <div class="psy-text">Когда видишь, что уже знаешь, — хочется знать больше. Делаем прогресс видимым: каждый понимает, где находится и куда движется. Снижает тревогу и держит мотивацию без внешнего давления.</div>
       </div>
 
       <div class="psy-card reveal">
-        <div class="psy-icon">🔄</div>
+        <div class="psy-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6l3 3"/><path d="M21 12a9 9 0 0 1-15 6l-3-3"/><path d="M21 3v6h-6M3 21v-6h6"/></svg></div>
         <div class="psy-title">Повторение по кривой забывания</div>
         <div class="psy-text">Платформа управляет повторением по принципу Эббингауза: нужный материал появляется ровно тогда, когда мозг готов его переложить в долговременную память. Тратите меньше времени — и ничего не теряете.</div>
       </div>
 
       <div class="psy-card reveal reveal-delay-1">
-        <div class="psy-icon">🎯</div>
+        <div class="psy-icon"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.5"/></svg></div>
         <div class="psy-title">Мотивация приходит изнутри</div>
         <div class="psy-text">Достижения, видимый прогресс, реальные проекты — формируют желание продолжать без напоминаний. Строим такую среду намеренно, а не ждём, что человек сам себя замотивирует.</div>
       </div>
@@ -941,48 +995,48 @@
       <div class="eco-orbit eco-orbit-2"></div>
       <div class="eco-orbit eco-orbit-3"></div>
       <div class="eco-hub">
-        <div style="font-size:28px">⚡</div>
+        <div><svg class="icon" viewBox="0 0 24 24" style="width:28px;height:28px"><path d="m13 2-8 11h6l-1 9 9-13h-6l0-7Z"/></svg></div>
         <div class="eco-hub-label">Интел&shy;ектика</div>
       </div>
       <div class="eco-node" style="top:8%; left:50%;">
-        <div class="eco-node-icon">🧒</div>
+        <div class="eco-node-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z"/><path d="M4 20a8 8 0 0 1 16 0"/></svg></div>
         <div class="eco-node-label">Дети</div>
       </div>
       <div class="eco-node" style="top:30%; left:92%;">
-        <div class="eco-node-icon">🏫</div>
+        <div class="eco-node-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6-9 6-9-6Z"/><path d="M6 12v6h12v-6"/></svg></div>
         <div class="eco-node-label">Франшиза</div>
       </div>
       <div class="eco-node" style="top:75%; left:88%;">
-        <div class="eco-node-icon">💼</div>
+        <div class="eco-node-icon"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M9 7V5h6v2M3 12h18"/></svg></div>
         <div class="eco-node-label">Профессии</div>
       </div>
       <div class="eco-node" style="top:92%; left:50%;">
-        <div class="eco-node-icon">🧠</div>
+        <div class="eco-node-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3"/><path d="M15 5a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3"/><path d="M9 9h6M9 13h6"/></svg></div>
         <div class="eco-node-label">Психология</div>
       </div>
       <div class="eco-node" style="top:75%; left:12%;">
-        <div class="eco-node-icon">🚀</div>
+        <div class="eco-node-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M5 19c1.5-4.5 5-8 9.5-9.5L20 4l-5.5 5.5C13 14 9.5 17.5 5 19Z"/><path d="M9 15l-3 3M14 10a2 2 0 1 0 0-4"/></svg></div>
         <div class="eco-node-label">Стартапы</div>
       </div>
       <div class="eco-node" style="top:30%; left:8%;">
-        <div class="eco-node-icon">🏢</div>
+        <div class="eco-node-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M4 20h16M7 20V5h10v15"/><path d="M10 8h1M13 8h1M10 11h1M13 11h1M10 14h1M13 14h1"/></svg></div>
         <div class="eco-node-label">Бизнес</div>
       </div>
     </div>
 
     <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:60px;">
       <div class="dir-card reveal">
-        <div class="dir-icon">🌱</div>
+        <div class="dir-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 21c0-6 3-10 9-12-1 6-5 9-12 9"/><path d="M12 21c0-5-2-9-7-11 0 5 2 8 7 8"/></svg></div>
         <div class="dir-title">Инкубатор ИИ-стартапов</div>
         <div class="dir-text">Сопровождаем команды от идеи до первого рабочего продукта. Менторы-практики, техническая инфраструктура, связи с партнёрами — всё внутри, не нужно искать на стороне.</div>
       </div>
       <div class="dir-card reveal reveal-delay-1">
-        <div class="dir-icon">🤝</div>
+        <div class="dir-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M7 9 3 12l4 4 4-4-4-3Z"/><path d="M17 9 13 12l4 4 4-4-4-3Z"/><path d="M9 13h6"/></svg></div>
         <div class="dir-title">Партнёрская сеть для бизнеса</div>
         <div class="dir-text">Компании, которым нужны ИИ-специалисты, находят выпускников и стартапы здесь. Поиск занимает дни, а не месяцы — рынок внутри системы.</div>
       </div>
       <div class="dir-card reveal reveal-delay-2">
-        <div class="dir-icon">📡</div>
+        <div class="dir-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="M5 7a10 10 0 0 1 14 0M8 10a6 6 0 0 1 8 0"/><path d="M12 14v7"/></svg></div>
         <div class="dir-title">Живая методика</div>
         <div class="dir-text">Следим за развитием инструментов и обновляем программы до того, как рынок об этом заговорит. Партнёры и ученики получают актуальные материалы автоматически.</div>
       </div>
@@ -1001,14 +1055,14 @@
           <div style="font-size:13px; color:var(--muted); margin-bottom:4px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase;">Основатель</div>
           <div style="font-family:var(--font-head); font-size:22px; font-weight:700; margin-bottom:24px;">Владимир Соколов</div>
           <a href="tel:+79241073177" class="ci-contact-item">
-            <div class="ci-contact-icon">📞</div>
+            <div class="ci-contact-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11 11 0 0 0 3.4.54 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.3 21 3 13.7 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .54 3.4 1 1 0 0 1-.24 1l-2.2 2.4Z"/></svg></div>
             <div>
               <div class="ci-contact-label">Телефон</div>
               <div class="ci-contact-val">+7 924 107-31-77</div>
             </div>
           </a>
           <a href="https://t.me/tochv" target="_blank" class="ci-contact-item">
-            <div class="ci-contact-icon">✈️</div>
+            <div class="ci-contact-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M3 11.5 21 4l-5 16-3.5-6L3 11.5Z"/><path d="m12.5 14 2.5-2.5"/></svg></div>
             <div>
               <div class="ci-contact-label">Telegram</div>
               <div class="ci-contact-val">@tochv</div>
@@ -1045,10 +1099,10 @@
               <label class="form-label">Расскажите подробнее (если хотите)</label>
               <textarea class="form-textarea" placeholder="Пара строк о вашей ситуации — поможет подготовиться к разговору" id="inp-message"></textarea>
             </div>
-            <button class="form-btn" onclick="submitForm()">Отправить →</button>
+            <button class="form-btn" onclick="submitForm()">Отправить</button>
           </div>
           <div class="form-success" id="formSuccess">
-            <div class="success-icon">✅</div>
+            <div class="success-icon"><svg class="icon" viewBox="0 0 24 24" style="width:40px;height:40px"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16 9"/></svg></div>
             <div class="success-title">Заявка отправлена</div>
             <div class="success-text">Владимир свяжется с вами в течение рабочего дня. Спасибо, что написали.</div>
           </div>
@@ -1120,7 +1174,7 @@
   function submitForm() {
     const name = document.getElementById('inp-name').value.trim();
     const contact = document.getElementById('inp-contact').value.trim();
-    if (!name || !contact) { alert('Укажите имя и контакт — иначе не свяжемся :)'); return; }
+    if (!name || !contact) { alert('Укажите имя и контакт — иначе мы не сможем связаться'); return; }
     document.getElementById('formContent').style.display = 'none';
     document.getElementById('formSuccess').classList.add('show');
   }
