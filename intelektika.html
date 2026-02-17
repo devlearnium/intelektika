@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интелектика — ИИ-образование для людей</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;900&family=Raleway:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0A0A0F;
+    --surface: #111118;
+    --surface-2: #16161F;
+    --border: rgba(255,255,255,0.07);
+    --border-2: rgba(255,255,255,0.12);
+    --white: #F4F4F8;
+    --muted: rgba(244,244,248,0.45);
+    --muted-2: rgba(244,244,248,0.25);
+    --accent: #7C6EFA;
+    --accent-2: #A89BFF;
+    --accent-glow: rgba(124,110,250,0.3);
+    --gold: #C9A84C;
+    --gold-2: #F0C96A;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --font-head: 'Golos Text', sans-serif;
+    --font-body: 'Raleway', sans-serif;
+    --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025; pointer-events: none; z-index: 9999;
+  }
+
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-head); font-size: 11px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent-2); padding: 6px 14px;
+    border: 1px solid rgba(124,110,250,0.25);
+    border-radius: 100px; background: rgba(124,110,250,0.08);
+  }
+  .tag::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 20px 0; transition: var(--transition);
+  }
+  nav.scrolled {
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-bottom: 1px solid var(--border); padding: 14px 0;
+  }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+  .logo {
+    font-family: var(--font-head); font-size: 20px; font-weight: 900;
+    color: var(--white); text-decoration: none; letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-body); font-size: 14px; font-weight: 500;
+    color: var(--muted); text-decoration: none; letter-spacing: 0.02em;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta { display: flex; align-items: center; gap: 16px; }
+
+  .btn {
+    font-family: var(--font-head); font-size: 14px; font-weight: 600;
+    padding: 10px 22px; border-radius: 10px; cursor: pointer;
+    transition: var(--transition); text-decoration: none; border: none;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border-2); }
+  .btn-ghost:hover { color: var(--white); border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+  .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 0 24px var(--accent-glow); }
+  .btn-primary:hover { background: var(--accent-2); box-shadow: 0 0 36px rgba(124,110,250,0.5); transform: translateY(-1px); }
+  .btn-lg { font-size: 15px; padding: 14px 30px; border-radius: 12px; }
+
+  .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .burger span { display: block; width: 24px; height: 1.5px; background: var(--white); transition: var(--transition); }
+
+  .mobile-menu {
+    display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--black); z-index: 999; flex-direction: column;
+    justify-content: center; align-items: center; gap: 32px;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .mobile-menu.open { opacity: 1; pointer-events: all; }
+  .mobile-menu a {
+    font-family: var(--font-head); font-size: 28px; font-weight: 700;
+    color: var(--white); text-decoration: none; transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--accent); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 120px 0 80px; position: relative; overflow: hidden;
+  }
+  .hero-bg { position: absolute; inset: 0; pointer-events: none; }
+  .hero-orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.4; }
+  .hero-orb-1 { width: 600px; height: 600px; background: var(--accent); top: -200px; right: -100px; }
+  .hero-orb-2 { width: 400px; height: 400px; background: #3B2A8A; bottom: -100px; left: -100px; }
+  .hero-orb-3 { width: 300px; height: 300px; background: var(--gold); top: 50%; left: 40%; opacity: 0.15; }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(124,110,250,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,110,250,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black, transparent);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+  .hero-eyebrow { margin-bottom: 28px; animation: fadeUp 0.8s 0.1s both; }
+  .hero-title {
+    font-family: var(--font-head); font-size: clamp(42px, 6vw, 80px);
+    font-weight: 900; line-height: 1.08; letter-spacing: -0.03em;
+    margin-bottom: 28px; animation: fadeUp 0.8s 0.2s both;
+  }
+  .hero-title em { font-style: normal; color: var(--accent); }
+  .hero-title .gold { color: var(--gold-2); }
+  .hero-sub {
+    font-size: 18px; color: var(--muted); max-width: 560px;
+    margin-bottom: 44px; animation: fadeUp 0.8s 0.3s both;
+    font-weight: 400; line-height: 1.75;
+  }
+  .hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; animation: fadeUp 0.8s 0.4s both; }
+
+  .hero-stats {
+    position: absolute; right: 0; bottom: 80px; z-index: 2;
+    display: flex; flex-direction: column; gap: 16px;
+    animation: fadeLeft 0.8s 0.6s both;
+  }
+  .stat-card {
+    background: rgba(22,22,31,0.7);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-2); border-radius: var(--radius);
+    padding: 18px 24px; text-align: right;
+  }
+  .stat-num { font-family: var(--font-head); font-size: 32px; font-weight: 900; color: var(--white); letter-spacing: -0.03em; }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* SECTIONS */
+  section { padding: 120px 0; }
+  .section-head { margin-bottom: 72px; }
+  .section-head .tag { margin-bottom: 20px; }
+  .section-title {
+    font-family: var(--font-head); font-size: clamp(32px, 4vw, 52px);
+    font-weight: 900; letter-spacing: -0.025em; line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .section-title em { font-style: normal; color: var(--accent); }
+  .section-desc { font-size: 16px; color: var(--muted); max-width: 580px; line-height: 1.75; }
+
+  /* PHILOSOPHY */
+  #philosophy { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .philosophy-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+    background: var(--border); border-radius: var(--radius); overflow: hidden;
+  }
+  .philosophy-cell {
+    background: var(--surface); padding: 48px 44px;
+    transition: background var(--transition); position: relative; overflow: hidden;
+  }
+  .philosophy-cell:hover { background: var(--surface-2); }
+  .philosophy-cell.wide {
+    grid-column: 1 / -1; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .philosophy-cell::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 180px; height: 180px; border-radius: 50%;
+    background: var(--accent); opacity: 0;
+    filter: blur(60px); transition: opacity var(--transition);
+  }
+  .philosophy-cell:hover::before { opacity: 0.06; }
+  .phi-num {
+    font-family: var(--font-head); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; color: var(--accent); margin-bottom: 20px; display: block;
+  }
+  .phi-title {
+    font-family: var(--font-head); font-size: 22px; font-weight: 700;
+    margin-bottom: 14px; letter-spacing: -0.01em; line-height: 1.3;
+  }
+  .phi-text { font-size: 15px; color: var(--muted); line-height: 1.75; }
+  .phi-quote {
+    font-family: var(--font-head); font-size: clamp(19px, 2.2vw, 27px);
+    font-weight: 700; line-height: 1.45; color: var(--white); letter-spacing: -0.02em;
+  }
+  .phi-quote em { font-style: normal; color: var(--accent); }
+
+  /* DIRECTIONS */
+  .dir-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .dir-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 36px 32px;
+    transition: var(--transition); cursor: default;
+    position: relative; overflow: hidden;
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .dir-card:hover {
+    border-color: rgba(124,110,250,0.3); background: var(--surface-2);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(124,110,250,0.06);
+  }
+  .dir-card::after {
+    content: ''; position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+    transition: left 0.6s ease;
+  }
+  .dir-card:hover::after { left: 140%; }
+  .dir-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; background: rgba(124,110,250,0.1);
+    border: 1px solid rgba(124,110,250,0.15);
+  }
+  .dir-title { font-family: var(--font-head); font-size: 19px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+  .dir-text { font-size: 14px; color: var(--muted); line-height: 1.75; flex: 1; }
+  .dir-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-head); font-size: 13px; font-weight: 600;
+    color: var(--accent); text-decoration: none; transition: gap 0.2s;
+  }
+  .dir-link:hover { gap: 10px; }
+  .dir-card.featured {
+    background: linear-gradient(135deg, rgba(124,110,250,0.12), rgba(90,70,200,0.06));
+    border-color: rgba(124,110,250,0.25); grid-column: span 2;
+  }
+  .dir-card.featured .dir-title { font-size: 24px; }
+
+  /* METHODOLOGY */
+  #methodology { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .method-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .method-timeline { position: relative; padding-left: 40px; }
+  .method-timeline::before {
+    content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+  .method-step { position: relative; padding: 0 0 52px 40px; }
+  .method-step::before {
+    content: ''; position: absolute; left: -40px; top: 4px;
+    width: 15px; height: 15px; border-radius: 50%;
+    background: var(--black); border: 2px solid var(--accent);
+    box-shadow: 0 0 12px var(--accent-glow); transition: background var(--transition);
+  }
+  .method-step:hover::before { background: var(--accent); }
+  .ms-label { font-family: var(--font-head); font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 8px; }
+  .ms-title { font-family: var(--font-head); font-size: 20px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 10px; }
+  .ms-text { font-size: 15px; color: var(--muted); max-width: 480px; line-height: 1.75; }
+  .method-visual {
+    position: sticky; top: 120px; height: 480px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .brain-art { width: 260px; height: 260px; position: relative; }
+  .brain-ring {
+    position: absolute; border-radius: 50%; border: 1px solid;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+  }
+  .brain-ring:nth-child(1) { width: 260px; height: 260px; border-color: rgba(124,110,250,0.15); }
+  .brain-ring:nth-child(2) { width: 200px; height: 200px; border-color: rgba(124,110,250,0.25); animation: spin 20s linear infinite; }
+  .brain-ring:nth-child(3) { width: 140px; height: 140px; border-color: rgba(124,110,250,0.4); animation: spin 12s linear infinite reverse; }
+  .brain-core {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 80px; height: 80px; border-radius: 50%;
+    background: radial-gradient(circle, var(--accent), #3B2A8A);
+    box-shadow: 0 0 40px var(--accent-glow);
+    display: flex; align-items: center; justify-content: center; font-size: 32px;
+  }
+  .brain-dot {
+    position: absolute; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); box-shadow: 0 0 8px var(--accent);
+  }
+  @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  /* FRANCHISE */
+  .franchise-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .franchise-cards { display: flex; flex-direction: column; gap: 16px; }
+  .franchise-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px;
+    display: flex; gap: 20px; align-items: flex-start; transition: var(--transition);
+  }
+  .franchise-card:hover { border-color: rgba(124,110,250,0.2); background: var(--surface-2); }
+  .fc-icon {
+    flex-shrink: 0; width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.2);
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+  }
+  .fc-title { font-family: var(--font-head); font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .fc-text { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .fi-badge {
+    display: inline-block; font-family: var(--font-head); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; color: var(--gold); padding: 6px 14px;
+    border: 1px solid rgba(201,168,76,0.3); border-radius: 100px;
+    background: rgba(201,168,76,0.06); margin-bottom: 28px;
+  }
+  .franchise-title { font-family: var(--font-head); font-size: 36px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 20px; }
+  .franchise-title em { font-style: normal; color: var(--gold-2); }
+  .franchise-desc { font-size: 16px; color: var(--muted); line-height: 1.75; margin-bottom: 36px; }
+  .franchise-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 36px; }
+  .fn-item { padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+  .fn-val { font-family: var(--font-head); font-size: 28px; font-weight: 900; color: var(--gold-2); letter-spacing: -0.02em; }
+  .fn-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* PROFESSIONS */
+  #professions { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .prof-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .prof-card {
+    background: var(--black); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px 24px;
+    transition: var(--transition); position: relative; overflow: hidden;
+  }
+  .prof-card:hover { border-color: rgba(124,110,250,0.25); transform: translateY(-4px); }
+  .prof-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transform: scaleX(0); transform-origin: left; transition: transform var(--transition);
+  }
+  .prof-card:hover::before { transform: scaleX(1); }
+  .prof-emoji { font-size: 28px; margin-bottom: 16px; display: block; }
+  .prof-title { font-family: var(--font-head); font-size: 16px; font-weight: 700; margin-bottom: 10px; line-height: 1.3; }
+  .prof-text { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  /* ECOSYSTEM */
+  .eco-diagram { position: relative; width: 560px; max-width: 100%; height: 560px; margin: 0 auto 60px; }
+  .eco-hub {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 140px; height: 140px; border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, var(--accent), #2A1A7A);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; z-index: 10;
+    box-shadow: 0 0 60px var(--accent-glow), 0 0 120px rgba(124,110,250,0.15);
+  }
+  .eco-hub-label { font-family: var(--font-head); font-size: 13px; font-weight: 700; text-align: center; line-height: 1.3; }
+  .eco-orbit {
+    position: absolute; top: 50%; left: 50%; border-radius: 50%;
+    border: 1px dashed rgba(124,110,250,0.15); transform: translate(-50%, -50%);
+  }
+  .eco-orbit-1 { width: 240px; height: 240px; }
+  .eco-orbit-2 { width: 380px; height: 380px; animation: spin 40s linear infinite; }
+  .eco-orbit-3 { width: 520px; height: 520px; }
+  .eco-node {
+    position: absolute; transform: translate(-50%, -50%);
+    background: var(--surface); border: 1px solid var(--border-2);
+    border-radius: var(--radius-sm); padding: 14px 18px;
+    text-align: center; min-width: 110px; transition: var(--transition);
+  }
+  .eco-node:hover { border-color: rgba(124,110,250,0.3); background: var(--surface-2); transform: translate(-50%, -50%) scale(1.05); }
+  .eco-node-icon { font-size: 20px; margin-bottom: 4px; }
+  .eco-node-label { font-family: var(--font-head); font-size: 12px; font-weight: 600; }
+
+  /* PSYCHOLOGY */
+  #psychology { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .psy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .psy-card {
+    background: var(--black); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 36px 32px; transition: var(--transition);
+  }
+  .psy-card:hover { border-color: rgba(124,110,250,0.2); }
+  .psy-card.large { grid-column: span 2; display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: center; }
+  .psy-icon { font-size: 36px; margin-bottom: 20px; }
+  .psy-title { font-family: var(--font-head); font-size: 21px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.01em; }
+  .psy-text { font-size: 14px; color: var(--muted); line-height: 1.75; }
+  .psy-quote-text { font-family: var(--font-head); font-size: 20px; font-weight: 600; line-height: 1.5; color: var(--white); font-style: italic; }
+  .psy-quote-text em { font-style: normal; color: var(--accent); }
+
+  /* CONTACT */
+  #contact { background: var(--black); }
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .ci-title { font-family: var(--font-head); font-size: 38px; font-weight: 900; letter-spacing: -0.025em; line-height: 1.15; margin-bottom: 20px; }
+  .ci-title em { font-style: normal; color: var(--accent); }
+  .ci-desc { font-size: 16px; color: var(--muted); line-height: 1.75; margin-bottom: 40px; }
+  .ci-contacts { display: flex; flex-direction: column; gap: 16px; }
+  .ci-contact-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px 24px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    text-decoration: none; color: var(--white); transition: var(--transition);
+  }
+  .ci-contact-item:hover { border-color: rgba(124,110,250,0.2); background: var(--surface-2); transform: translateX(4px); }
+  .ci-contact-icon { font-size: 20px; flex-shrink: 0; }
+  .ci-contact-label { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+  .ci-contact-val { font-family: var(--font-head); font-size: 16px; font-weight: 600; }
+
+  .form-glass {
+    background: rgba(22,22,31,0.6);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-2); border-radius: var(--radius);
+    padding: 40px; position: relative; overflow: hidden;
+  }
+  .form-glass::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  }
+  .form-title { font-family: var(--font-head); font-size: 22px; font-weight: 700; margin-bottom: 28px; }
+  .form-group { margin-bottom: 20px; }
+  .form-label { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 8px; display: block; letter-spacing: 0.03em; }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-2); border-radius: var(--radius-sm);
+    padding: 13px 16px; color: var(--white); font-family: var(--font-body);
+    font-size: 14px; transition: border-color 0.25s, box-shadow 0.25s;
+    outline: none; -webkit-appearance: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: rgba(124,110,250,0.4);
+    box-shadow: 0 0 0 3px rgba(124,110,250,0.1);
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--muted-2); }
+  .form-select { background: rgba(22,22,31,0.8); cursor: pointer; }
+  .form-select option { background: var(--surface-2); }
+  .form-textarea { resize: vertical; min-height: 110px; }
+  .form-btn {
+    width: 100%; background: var(--accent); color: #fff;
+    font-family: var(--font-head); font-size: 15px; font-weight: 700;
+    padding: 15px; border-radius: var(--radius-sm); border: none; cursor: pointer;
+    transition: var(--transition); box-shadow: 0 0 24px var(--accent-glow);
+  }
+  .form-btn:hover { background: var(--accent-2); box-shadow: 0 0 36px rgba(124,110,250,0.5); transform: translateY(-1px); }
+  .form-success { display: none; text-align: center; padding: 40px 0; }
+  .form-success.show { display: block; }
+  .success-icon { font-size: 48px; margin-bottom: 16px; }
+  .success-title { font-family: var(--font-head); font-size: 22px; font-weight: 700; margin-bottom: 8px; }
+  .success-text { font-size: 15px; color: var(--muted); }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 48px 0; background: var(--black); }
+  .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+  .footer-logo { font-family: var(--font-head); font-size: 18px; font-weight: 900; color: var(--white); }
+  .footer-logo span { color: var(--accent); }
+  .footer-copy { font-size: 13px; color: var(--muted-2); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeLeft { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: translateX(0); } }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    .hero-stats { display: none; }
+    .dir-grid { grid-template-columns: 1fr 1fr; }
+    .dir-card.featured { grid-column: span 2; }
+    .prof-grid { grid-template-columns: repeat(2, 1fr); }
+    .method-visual { display: none; }
+    .method-layout { grid-template-columns: 1fr; }
+    .franchise-grid { grid-template-columns: 1fr; gap: 40px; }
+    .eco-diagram { width: 420px; height: 420px; }
+    .contact-wrap { grid-template-columns: 1fr; gap: 48px; }
+  }
+  @media (max-width: 768px) {
+    section { padding: 80px 0; }
+    .nav-links, .nav-cta { display: none; }
+    .burger { display: flex; }
+    .philosophy-grid { grid-template-columns: 1fr; }
+    .philosophy-cell.wide { grid-template-columns: 1fr; gap: 24px; }
+    .dir-grid { grid-template-columns: 1fr; }
+    .dir-card.featured { grid-column: span 1; }
+    .psy-grid { grid-template-columns: 1fr; }
+    .psy-card.large { grid-column: span 1; grid-template-columns: 1fr; }
+    .prof-grid { grid-template-columns: 1fr 1fr; }
+    .franchise-nums { grid-template-columns: 1fr; }
+    .eco-diagram { width: 320px; height: 320px; }
+    .eco-node { min-width: 80px; padding: 10px 12px; }
+    .eco-node-icon { font-size: 16px; }
+    .eco-node-label { font-size: 10px; }
+    .eco-hub { width: 100px; height: 100px; }
+    .eco-hub-label { font-size: 11px; }
+    .eco-orbit-1 { width: 180px; height: 180px; }
+    .eco-orbit-2 { width: 280px; height: 280px; }
+    .eco-orbit-3 { width: 310px; height: 310px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+  }
+  @media (max-width: 480px) {
+    .container { padding: 0 20px; }
+    .prof-grid { grid-template-columns: 1fr; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    .franchise-nums { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="logo">Интел<span>ектика</span></a>
+      <ul class="nav-links">
+        <li><a href="#philosophy">О нас</a></li>
+        <li><a href="#directions">Направления</a></li>
+        <li><a href="#franchise">Франшиза</a></li>
+        <li><a href="#professions">Профессии</a></li>
+        <li><a href="#ecosystem">Экосистема</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#contact" class="btn btn-ghost">Написать</a>
+        <a href="#contact" class="btn btn-primary">Начать →</a>
+      </div>
+      <div class="burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#philosophy" onclick="closeMenu()">О нас</a>
+  <a href="#directions" onclick="closeMenu()">Направления</a>
+  <a href="#franchise" onclick="closeMenu()">Франшиза</a>
+  <a href="#professions" onclick="closeMenu()">Профессии</a>
+  <a href="#ecosystem" onclick="closeMenu()">Экосистема</a>
+  <a href="#contact" onclick="closeMenu()" style="color:var(--accent)">Связаться →</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="tag">ИИ-образование · Россия · 2025</span>
+      </div>
+      <h1 class="hero-title">
+        Учим думать<br>
+        с <em>искусственным</em><br>
+        <span class="gold">интеллектом.</span>
+      </h1>
+      <p class="hero-sub">
+        Интелектика — школа, где дети и взрослые разбираются в ИИ по-настоящему. Понимают, как работает, зачем нужен и где применять. Без общих слов — только конкретные навыки, которые уже завтра идут в дело.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary btn-lg">Оставить заявку →</a>
+        <a href="#directions" class="btn btn-ghost btn-lg">Посмотреть программы</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats container">
+    <div class="stat-card reveal reveal-delay-1">
+      <div class="stat-num">5</div>
+      <div class="stat-label">направлений экосистемы</div>
+    </div>
+    <div class="stat-card reveal reveal-delay-2">
+      <div class="stat-num">ИИ + 🧠</div>
+      <div class="stat-label">технология + психология</div>
+    </div>
+    <div class="stat-card reveal reveal-delay-3">
+      <div class="stat-num">РФ</div>
+      <div class="stat-label">фокус на российский рынок</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Кто мы</span>
+      <h2 class="section-title" style="margin-top:20px">Откуда взялась<br><em>Интелектика</em></h2>
+    </div>
+    <div class="philosophy-grid">
+
+      <div class="philosophy-cell wide reveal">
+        <div>
+          <span class="phi-num">// С чего всё началось</span>
+          <p class="phi-quote">
+            «Мы смотрели, как дети учатся на устаревших примерах, а взрослые боятся нажать кнопку в ChatGPT. Решили, что <em>так не должно быть.</em>»
+          </p>
+        </div>
+        <div>
+          <p class="phi-text">
+            Интелектика выросла из простого наблюдения: ИИ уже везде, а учат ему либо поверхностно, либо для учёных. Между «нажми промпт» и «обучи модель» — огромная пустота. Мы её заполняем. Соединяем инженерное мышление с образовательной психологией — потому что знать инструмент мало, важно понимать, зачем он нужен именно тебе. Это и есть наша работа.
+          </p>
+        </div>
+      </div>
+
+      <div class="philosophy-cell reveal">
+        <span class="phi-num">01 / КАК МЫ ДУМАЕМ</span>
+        <h3 class="phi-title">Сначала — «зачем», потом — «как»</h3>
+        <p class="phi-text">Мы не стартуем с туториала. Каждый ученик сначала понимает задачу, которую решает инструмент. Когда понятно зачем — «как» усваивается само. Поэтому наши выпускники работают с новыми моделями без переобучения: они понимают логику, а не заучивают кнопки.</p>
+      </div>
+
+      <div class="philosophy-cell reveal reveal-delay-1">
+        <span class="phi-num">02 / КАК МЫ СТРОИМ</span>
+        <h3 class="phi-title">Программы под конкретный рынок</h3>
+        <p class="phi-text">Мы не берём западные курсы и не перекладываем их на русский. Изучаем реальный запрос компаний, школ, региональных рынков — и под него строим профили, программы, задания. Да, дольше. Зато работает.</p>
+      </div>
+
+      <div class="philosophy-cell reveal">
+        <span class="phi-num">03 / ЧТО НАС ОТЛИЧАЕТ</span>
+        <h3 class="phi-title">Психология обучения — в основе, не в описании</h3>
+        <p class="phi-text">Нейродидактика, индивидуальные треки, теория потока — мы закладываем эти принципы в архитектуру каждого урока. Без этого знание живёт три дня после занятия, а потом испаряется.</p>
+      </div>
+
+      <div class="philosophy-cell reveal reveal-delay-1">
+        <span class="phi-num">04 / КУДА МЫ ИДЁМ</span>
+        <h3 class="phi-title">Рост без тупиков</h3>
+        <p class="phi-text">От детского курса — к корпоративному внедрению, от школьника — к основателю стартапа. Интелектика строится так, чтобы каждый следующий шаг человека был внутри одной системы. Логика роста встроена в архитектуру с самого начала.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTIONS -->
+<section id="directions">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">5 направлений</span>
+      <h2 class="section-title" style="margin-top:20px">Что мы делаем<br>на <em>практике</em></h2>
+      <p class="section-desc">Пять направлений, которые работают по отдельности и усиливают друг друга, когда собираются вместе.</p>
+    </div>
+    <div class="dir-grid">
+
+      <div class="dir-card featured reveal">
+        <div class="dir-icon">🧒</div>
+        <div>
+          <div class="dir-title">Дети учатся работать с ИИ</div>
+          <div class="dir-text">Программа для ребят 7–17 лет. Начинаем с простого: что такое нейросеть, как она «думает», где её можно применить прямо сейчас. К концу курса каждый сделал хотя бы один рабочий проект — бот, ассистент, инструмент для учёбы. Никаких занятий «для галочки» — только то, что можно показать родителям и одноклассникам. Трек у каждого свой: не тянем всех к одному уровню, а двигаемся от того, где человек находится.</div>
+        </div>
+        <a href="#contact" class="dir-link">Узнать о программе <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+
+      <div class="dir-card reveal reveal-delay-1">
+        <div class="dir-icon">🏫</div>
+        <div class="dir-title">Франшиза школы ИИ</div>
+        <div class="dir-text">Открыть школу Интелектики в своём городе — со всем необходимым: методикой, платформой, поддержкой на старте и дальше. Готовая модель с понятной экономикой.</div>
+        <a href="#franchise" class="dir-link">Про франшизу <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+
+      <div class="dir-card reveal reveal-delay-2">
+        <div class="dir-icon">🧠</div>
+        <div class="dir-title">Образовательная психология в методике</div>
+        <div class="dir-text">Работаем с тем, как мозг на самом деле запоминает информацию. Подстраиваем темп, формат, сложность задач под конкретного человека. Знание остаётся надолго — потому что оно правильно уложено.</div>
+        <a href="#psychology" class="dir-link">О методике <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+
+      <div class="dir-card reveal">
+        <div class="dir-icon">💼</div>
+        <div class="dir-title">Профессии под рынок РФ</div>
+        <div class="dir-text">Смотрим на реальные вакансии, разговариваем с HR и руководителями — потом строим программу под конкретный запрос рынка, а не под общемировые тренды.</div>
+        <a href="#professions" class="dir-link">Смотреть профессии <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+
+      <div class="dir-card reveal reveal-delay-1">
+        <div class="dir-icon">🚀</div>
+        <div class="dir-title">Стартап-экосистема</div>
+        <div class="dir-text">Площадка для тех, кто хочет не просто научиться — а запустить что-то своё. Менторы, партнёры, инфраструктура. Место, где учёба переходит в конкретные действия.</div>
+        <a href="#ecosystem" class="dir-link">Об экосистеме <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- METHODOLOGY -->
+<section id="methodology">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Методика</span>
+      <h2 class="section-title" style="margin-top:20px">Как устроено<br><em>обучение</em> внутри</h2>
+      <p class="section-desc">Пять шагов, которые повторяются на каждом уровне — от первого урока до продвинутого курса.</p>
+    </div>
+    <div class="method-layout">
+      <div class="method-timeline reveal">
+        <div class="method-step">
+          <div class="ms-label">ШАГ 01</div>
+          <div class="ms-title">Сначала смотрим, что уже есть</div>
+          <div class="ms-text">Диагностика перед стартом — не формальность. Хотим знать, как человек воспринимает информацию, что ему интересно, где он уже сталкивался с ИИ. Занимает 20 минут, зато потом не тратим ничьё время на лишнее.</div>
+        </div>
+        <div class="method-step">
+          <div class="ms-label">ШАГ 02</div>
+          <div class="ms-title">Объясняем логику, а не правила</div>
+          <div class="ms-text">Правила устаревают — логика остаётся. Объясняем, почему нейросеть работает именно так, что на неё влияет и как это использовать. Когда выходит новая модель, ученик разбирается сам — понимает принцип.</div>
+        </div>
+        <div class="method-step">
+          <div class="ms-label">ШАГ 03</div>
+          <div class="ms-title">Каждый модуль — реальный проект</div>
+          <div class="ms-text">Учебные задания заканчиваются на первом занятии. Дальше — только то, что имеет смысл в жизни: бот, который отвечает на вопросы по учебнику; инструмент для автоматизации рутины; анализ данных, которые реально нужны.</div>
+        </div>
+        <div class="method-step">
+          <div class="ms-label">ШАГ 04</div>
+          <div class="ms-title">Закрепление через осмысление</div>
+          <div class="ms-text">После каждого блока ученик отвечает на несколько вопросов: что было сложным, что понял по-новому, где бы применил. Мозг запоминает то, над чем думал, — а не то, что просто прослушал.</div>
+        </div>
+        <div class="method-step">
+          <div class="ms-label">ШАГ 05</div>
+          <div class="ms-title">Всегда понятно, куда идти дальше</div>
+          <div class="ms-text">Следующий шаг всегда виден. Закончил детский курс — есть профессиональный трек. Освоил базу — есть специализация. Хочешь запустить стартап — есть экосистема. Тупиков нет.</div>
+        </div>
+      </div>
+      <div class="method-visual reveal reveal-delay-2">
+        <div class="brain-art">
+          <div class="brain-ring"></div>
+          <div class="brain-ring"></div>
+          <div class="brain-ring"></div>
+          <div class="brain-core">🧠</div>
+          <div class="brain-dot" style="top:10%;left:50%;transform:translate(-50%,-50%)"></div>
+          <div class="brain-dot" style="top:50%;left:90%;transform:translate(-50%,-50%)"></div>
+          <div class="brain-dot" style="top:88%;left:30%;transform:translate(-50%,-50%)"></div>
+          <div class="brain-dot" style="top:70%;left:85%;transform:translate(-50%,-50%)"></div>
+          <div class="brain-dot" style="top:25%;left:15%;transform:translate(-50%,-50%)"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRANCHISE -->
+<section id="franchise">
+  <div class="container">
+    <div class="franchise-grid">
+      <div class="franchise-info reveal">
+        <div class="fi-badge">✦ ФРАНШИЗА</div>
+        <h2 class="franchise-title">Своя школа<br><em>Интелектики</em><br>в вашем городе</h2>
+        <p class="franchise-desc">
+          Передаём партнёрам готовую, работающую систему — методику, платформу, маркетинг и поддержку на каждом этапе. Вы концентрируетесь на учениках, мы берём на себя всё, что нужно для запуска и роста.
+        </p>
+        <div class="franchise-nums reveal">
+          <div class="fn-item">
+            <div class="fn-val">12 мес.</div>
+            <div class="fn-label">средний срок окупаемости</div>
+          </div>
+          <div class="fn-item">
+            <div class="fn-val">5+</div>
+            <div class="fn-label">программ обучения в пакете</div>
+          </div>
+          <div class="fn-item">
+            <div class="fn-val">100%</div>
+            <div class="fn-label">методика готова к запуску</div>
+          </div>
+          <div class="fn-item">
+            <div class="fn-val">∞</div>
+            <div class="fn-label">поддержка на всём пути</div>
+          </div>
+        </div>
+        <a href="#contact" class="btn btn-primary btn-lg">Обсудить открытие →</a>
+      </div>
+
+      <div class="franchise-cards reveal reveal-delay-2">
+        <div class="franchise-card">
+          <div class="fc-icon">📋</div>
+          <div>
+            <div class="fc-title">Всё готово к первому уроку</div>
+            <div class="fc-text">Учебные программы, поурочные планы, задания, тесты, инструкции для преподавателей. Не нужно ничего разрабатывать с нуля — можно начать в течение месяца после подписания.</div>
+          </div>
+        </div>
+        <div class="franchise-card">
+          <div class="fc-icon">🎯</div>
+          <div>
+            <div class="fc-title">Платформа подстраивается под каждого</div>
+            <div class="fc-text">Система сама адаптирует темп и сложность. Преподаватель видит, кто где «застрял», и получает подсказки — а не тратит время на ручной мониторинг 20 человек.</div>
+          </div>
+        </div>
+        <div class="franchise-card">
+          <div class="fc-icon">📈</div>
+          <div>
+            <div class="fc-title">Помогаем набрать первый поток</div>
+            <div class="fc-text">Рекламные материалы, скрипты продаж, стратегия первых месяцев — всё в комплекте. Заинтересованы в вашем успехе так же, как вы сами.</div>
+          </div>
+        </div>
+        <div class="franchise-card">
+          <div class="fc-icon">🤝</div>
+          <div>
+            <div class="fc-title">Команда всегда рядом</div>
+            <div class="fc-text">Еженедельные звонки, общий чат, обновления методики. Когда появляется новый инструмент — вы узнаёте об этом раньше, чем его начнут обсуждать в интернете.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFESSIONS -->
+<section id="professions">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Профессии будущего</span>
+      <h2 class="section-title" style="margin-top:20px">Кого ищут<br>российские <em>компании</em></h2>
+      <p class="section-desc">Смотрим на реальные вакансии и разговариваем с работодателями — потом строим программы под конкретный запрос рынка.</p>
+    </div>
+    <div class="prof-grid">
+
+      <div class="prof-card reveal">
+        <span class="prof-emoji">⚙️</span>
+        <div class="prof-title">Промпт-инженер</div>
+        <div class="prof-text">Строит точные инструкции для языковых моделей: добивается нужного результата, избегает ошибок и умеет проверить качество ответа.</div>
+      </div>
+
+      <div class="prof-card reveal reveal-delay-1">
+        <span class="prof-emoji">📊</span>
+        <div class="prof-title">ИИ-аналитик данных</div>
+        <div class="prof-text">Превращает сырые данные в решения с помощью ML-инструментов. Понимает и статистику, и бизнес-контекст — иначе цифры так и остаются цифрами.</div>
+      </div>
+
+      <div class="prof-card reveal reveal-delay-2">
+        <span class="prof-emoji">🤖</span>
+        <div class="prof-title">Менеджер по автоматизации</div>
+        <div class="prof-text">Находит в компании процессы, которые можно поручить ИИ, выстраивает воркфлоу и внедряет изменения так, чтобы люди помогали, а не сопротивлялись.</div>
+      </div>
+
+      <div class="prof-card reveal reveal-delay-3">
+        <span class="prof-emoji">🎓</span>
+        <div class="prof-title">ИИ-методолог обучения</div>
+        <div class="prof-text">Разрабатывает образовательные программы с ИИ-инструментами: персонализированные треки, адаптивное тестирование, анализ прогресса в реальном времени.</div>
+      </div>
+
+      <div class="prof-card reveal">
+        <span class="prof-emoji">🛡️</span>
+        <div class="prof-title">Аудитор ИИ-решений</div>
+        <div class="prof-text">Проверяет, работает ли система так, как задумано, соответствует ли законодательству и не создаёт ли рисков. Спрос растёт по мере роста регулирования.</div>
+      </div>
+
+      <div class="prof-card reveal reveal-delay-1">
+        <span class="prof-emoji">💬</span>
+        <div class="prof-title">Специалист по ИИ-коммуникациям</div>
+        <div class="prof-text">Отвечает за качество диалогов ботов и голосовых ассистентов. Следит, чтобы ИИ разговаривал с клиентами так, как это делает лучший менеджер.</div>
+      </div>
+
+      <div class="prof-card reveal reveal-delay-2">
+        <span class="prof-emoji">🏗️</span>
+        <div class="prof-title">ИИ-продакт менеджер</div>
+        <div class="prof-text">Управляет продуктами на основе ИИ. Соединяет технических специалистов с пользователями, строит гипотезы и ведёт продукт через итерации к результату.</div>
+      </div>
+
+      <div class="prof-card reveal reveal-delay-3">
+        <span class="prof-emoji">🔬</span>
+        <div class="prof-title">Исследователь применения ИИ</div>
+        <div class="prof-text">Тестирует новые модели и инструменты, оценивает применимость в конкретной отрасли и пишет рекомендации на человеческом языке — не для учёных.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PSYCHOLOGY -->
+<section id="psychology">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="tag">Психотехнологии</span>
+      <h2 class="section-title" style="margin-top:20px">Почему одни курсы<br>забываются за неделю,<br>а наши — <em>нет</em></h2>
+    </div>
+    <div class="psy-grid">
+
+      <div class="psy-card large reveal">
+        <div>
+          <div class="psy-icon">🔬</div>
+          <div class="psy-title">Нейродидактика в основе каждого урока</div>
+        </div>
+        <div>
+          <p class="psy-quote-text">«Мозг запоминает то, что прожил, а не то, что прослушал. Наши занятия спроектированы так, чтобы <em>каждый урок был прожит</em> — через задачи, рефлексию и применение.»</p>
+          <br>
+          <p class="psy-text" style="margin-top:16px">Темп подачи, форма заданий, моменты повторения — всё рассчитано по принципам нейродидактики. Психология встроена в структуру каждого занятия с первого черновика, а не добавлена сверху как красивый аргумент в продажах.</p>
+        </div>
+      </div>
+
+      <div class="psy-card reveal">
+        <div class="psy-icon">🌊</div>
+        <div class="psy-title">Задачи калиброваны под человека</div>
+        <div class="psy-text">Слишком лёгкое — скучно. Слишком сложное — тревожно. Балансируем между этим: задача должна требовать усилий, но давать ощущение, что справишься. В таком состоянии обучение идёт само собой.</div>
+      </div>
+
+      <div class="psy-card reveal reveal-delay-1">
+        <div class="psy-icon">🗺️</div>
+        <div class="psy-title">Ученик видит свою карту знаний</div>
+        <div class="psy-text">Когда видишь, что уже знаешь, — хочется знать больше. Делаем прогресс видимым: каждый понимает, где находится и куда движется. Снижает тревогу и держит мотивацию без внешнего давления.</div>
+      </div>
+
+      <div class="psy-card reveal">
+        <div class="psy-icon">🔄</div>
+        <div class="psy-title">Повторение по кривой забывания</div>
+        <div class="psy-text">Платформа управляет повторением по принципу Эббингауза: нужный материал появляется ровно тогда, когда мозг готов его переложить в долговременную память. Тратите меньше времени — и ничего не теряете.</div>
+      </div>
+
+      <div class="psy-card reveal reveal-delay-1">
+        <div class="psy-icon">🎯</div>
+        <div class="psy-title">Мотивация приходит изнутри</div>
+        <div class="psy-text">Достижения, видимый прогресс, реальные проекты — формируют желание продолжать без напоминаний. Строим такую среду намеренно, а не ждём, что человек сам себя замотивирует.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM -->
+<section id="ecosystem">
+  <div class="container">
+    <div class="section-head reveal" style="text-align:center">
+      <span class="tag">Экосистема</span>
+      <h2 class="section-title" style="margin-top:20px">От первого урока<br>до <em>собственного продукта</em></h2>
+      <p class="section-desc" style="margin:0 auto">Интелектика — среда, в которой можно расти годами: менять направление, углубляться, запускать проекты. Каждый следующий шаг уже внутри системы.</p>
+    </div>
+
+    <div class="eco-diagram reveal">
+      <div class="eco-orbit eco-orbit-1"></div>
+      <div class="eco-orbit eco-orbit-2"></div>
+      <div class="eco-orbit eco-orbit-3"></div>
+      <div class="eco-hub">
+        <div style="font-size:28px">⚡</div>
+        <div class="eco-hub-label">Интел&shy;ектика</div>
+      </div>
+      <div class="eco-node" style="top:8%; left:50%;">
+        <div class="eco-node-icon">🧒</div>
+        <div class="eco-node-label">Дети</div>
+      </div>
+      <div class="eco-node" style="top:30%; left:92%;">
+        <div class="eco-node-icon">🏫</div>
+        <div class="eco-node-label">Франшиза</div>
+      </div>
+      <div class="eco-node" style="top:75%; left:88%;">
+        <div class="eco-node-icon">💼</div>
+        <div class="eco-node-label">Профессии</div>
+      </div>
+      <div class="eco-node" style="top:92%; left:50%;">
+        <div class="eco-node-icon">🧠</div>
+        <div class="eco-node-label">Психология</div>
+      </div>
+      <div class="eco-node" style="top:75%; left:12%;">
+        <div class="eco-node-icon">🚀</div>
+        <div class="eco-node-label">Стартапы</div>
+      </div>
+      <div class="eco-node" style="top:30%; left:8%;">
+        <div class="eco-node-icon">🏢</div>
+        <div class="eco-node-label">Бизнес</div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:60px;">
+      <div class="dir-card reveal">
+        <div class="dir-icon">🌱</div>
+        <div class="dir-title">Инкубатор ИИ-стартапов</div>
+        <div class="dir-text">Сопровождаем команды от идеи до первого рабочего продукта. Менторы-практики, техническая инфраструктура, связи с партнёрами — всё внутри, не нужно искать на стороне.</div>
+      </div>
+      <div class="dir-card reveal reveal-delay-1">
+        <div class="dir-icon">🤝</div>
+        <div class="dir-title">Партнёрская сеть для бизнеса</div>
+        <div class="dir-text">Компании, которым нужны ИИ-специалисты, находят выпускников и стартапы здесь. Поиск занимает дни, а не месяцы — рынок внутри системы.</div>
+      </div>
+      <div class="dir-card reveal reveal-delay-2">
+        <div class="dir-icon">📡</div>
+        <div class="dir-title">Живая методика</div>
+        <div class="dir-text">Следим за развитием инструментов и обновляем программы до того, как рынок об этом заговорит. Партнёры и ученики получают актуальные материалы автоматически.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap">
+      <div class="contact-info reveal">
+        <h2 class="ci-title">Давайте<br><em>поговорим</em></h2>
+        <p class="ci-desc">Расскажите, что вас интересует — Владимир свяжется лично и разберётся, чем сможет помочь. Никаких скриптов и стандартных ответов.</p>
+        <div class="ci-contacts">
+          <div style="font-size:13px; color:var(--muted); margin-bottom:4px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase;">Основатель</div>
+          <div style="font-family:var(--font-head); font-size:22px; font-weight:700; margin-bottom:24px;">Владимир Соколов</div>
+          <a href="tel:+79241073177" class="ci-contact-item">
+            <div class="ci-contact-icon">📞</div>
+            <div>
+              <div class="ci-contact-label">Телефон</div>
+              <div class="ci-contact-val">+7 924 107-31-77</div>
+            </div>
+          </a>
+          <a href="https://t.me/tochv" target="_blank" class="ci-contact-item">
+            <div class="ci-contact-icon">✈️</div>
+            <div>
+              <div class="ci-contact-label">Telegram</div>
+              <div class="ci-contact-val">@tochv</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form reveal reveal-delay-2">
+        <div class="form-glass">
+          <div class="form-title">Оставить заявку</div>
+          <div id="formContent">
+            <div class="form-group">
+              <label class="form-label">Имя</label>
+              <input class="form-input" type="text" placeholder="Как к вам обращаться?" id="inp-name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Телефон или Telegram</label>
+              <input class="form-input" type="text" placeholder="+7 или @username" id="inp-contact">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Что интересует</label>
+              <select class="form-select" id="inp-direction">
+                <option value="">Выберите направление...</option>
+                <option>Детское обучение ИИ</option>
+                <option>Франшиза школы</option>
+                <option>Корпоративное обучение</option>
+                <option>Новые профессии / карьера</option>
+                <option>Стартап-экосистема</option>
+                <option>Хочу обсудить лично</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Расскажите подробнее (если хотите)</label>
+              <textarea class="form-textarea" placeholder="Пара строк о вашей ситуации — поможет подготовиться к разговору" id="inp-message"></textarea>
+            </div>
+            <button class="form-btn" onclick="submitForm()">Отправить →</button>
+          </div>
+          <div class="form-success" id="formSuccess">
+            <div class="success-icon">✅</div>
+            <div class="success-title">Заявка отправлена</div>
+            <div class="success-text">Владимир свяжется с вами в течение рабочего дня. Спасибо, что написали.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">Интел<span>ектика</span></div>
+      <div class="footer-links">
+        <a href="#philosophy">О нас</a>
+        <a href="#directions">Направления</a>
+        <a href="#franchise">Франшиза</a>
+        <a href="#contact">Контакты</a>
+      </div>
+      <div class="footer-copy">© 2025 Интелектика. Все права защищены.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // NAV SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // BURGER
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  let menuOpen = false;
+  burger.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.style.display = 'flex';
+    mobileMenu.classList.toggle('open', menuOpen);
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    const spans = burger.querySelectorAll('span');
+    if (menuOpen) {
+      spans[0].style.transform = 'translateY(6.5px) rotate(45deg)';
+      spans[1].style.opacity = '0';
+      spans[2].style.transform = 'translateY(-6.5px) rotate(-45deg)';
+    } else {
+      spans.forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+    }
+  });
+  function closeMenu() {
+    menuOpen = false;
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+    burger.querySelectorAll('span').forEach(s => { s.style.transform = ''; s.style.opacity = ''; });
+    setTimeout(() => { mobileMenu.style.display = ''; }, 300);
+  }
+
+  // REVEAL
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // FORM
+  function submitForm() {
+    const name = document.getElementById('inp-name').value.trim();
+    const contact = document.getElementById('inp-contact').value.trim();
+    if (!name || !contact) { alert('Укажите имя и контакт — иначе не свяжемся :)'); return; }
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+  }
+
+  // SMOOTH SCROLL
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  // PARALLAX ORBS
+  window.addEventListener('mousemove', (e) => {
+    const orb1 = document.querySelector('.hero-orb-1');
+    const orb2 = document.querySelector('.hero-orb-2');
+    if (!orb1 || !orb2) return;
+    const x = (e.clientX / window.innerWidth - 0.5) * 20;
+    const y = (e.clientY / window.innerHeight - 0.5) * 20;
+    orb1.style.transform = `translate(${x * 0.5}px, ${y * 0.5}px)`;
+    orb2.style.transform = `translate(${-x * 0.3}px, ${-y * 0.3}px)`;
+  });
+</script>
+</body>
+</html>
